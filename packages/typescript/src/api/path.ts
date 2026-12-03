@@ -311,12 +311,7 @@ export function getNormalizedAbsolutePath(path: string, currentDirectory: string
                 }
             }
             else if (normalized === undefined) {
-                if (normalizedUpTo - 2 >= 0) {
-                    normalized = path.substring(0, Math.max(rootLength, path.lastIndexOf(directorySeparator, normalizedUpTo - 2)));
-                }
-                else {
-                    normalized = path.substring(0, normalizedUpTo);
-                }
+                normalized = path.substring(0, Math.max(rootLength, path.lastIndexOf(directorySeparator, normalizedUpTo - 2)));
             }
             else {
                 const lastSlash = normalized.lastIndexOf(directorySeparator);
@@ -326,9 +321,10 @@ export function getNormalizedAbsolutePath(path: string, currentDirectory: string
                 else {
                     normalized = root;
                 }
-                if (normalized.length === rootLength) {
-                    seenNonDotDotSegment = rootLength !== 0;
-                }
+            }
+            if (normalized !== undefined) {
+                seenNonDotDotSegment = rootLength !== 0 ||
+                    (normalized.length > 0 && normalized.slice(normalized.lastIndexOf(directorySeparator) + 1) !== "..");
             }
         }
         else if (normalized !== undefined) {
